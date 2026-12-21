@@ -214,6 +214,14 @@ public class ZigBeeSerialPort implements ZigBeePort, SerialPortEventListener {
 
             localSerialPort.notifyOnDataAvailable(true);
 
+            // Deassert DTR on Windows to avoid unintended bootloader
+            // activation on adapters using DTR/RTS for programming.
+            if (System.getProperty("os.name", "").startsWith("Windows")
+                    && portName.matches("(?i)COM[0-9]+")
+                    && flowControl != FlowControl.FLOWCONTROL_OUT_RTSCTS) {
+                localSerialPort.setDTR(false);
+            }
+
             logger.debug("Serial port [{}] is initialized.", portName);
 
             serialPort = localSerialPort;
