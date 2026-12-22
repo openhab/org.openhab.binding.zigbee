@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.openhab.addons</groupId>
     <artifactId>org.openhab.addons.reactor</artifactId>
-    <version>5.4.0-SNAPSHOT</version>
+    <version>5.3.0</version>
     <relativePath/>
   </parent>
 
@@ -333,7 +333,7 @@ Import-Package: \\
   </build>
 
   <repositories>
-    <repository>
+    <!-- repository>
       <id>openhab-artifactory-milestone</id>
       <name>JFrog Artifactory Milestone Repository</name>
       <url>https://openhab.jfrog.io/openhab/libs-milestone</url>
@@ -344,7 +344,7 @@ Import-Package: \\
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
-    </repository>
+    </repository -->
     <repository>
       <id>openhab-artifactory-release</id>
       <name>JFrog Artifactory Repository</name>
@@ -372,10 +372,10 @@ Import-Package: \\
   </repositories>
 
   <pluginRepositories>
-    <pluginRepository>
+    <!-- pluginRepository>
       <id>openhab-artifactory-milestone</id>
       <url>https://openhab.jfrog.io/openhab/libs-milestone</url>
-    </pluginRepository>
+    </pluginRepository -->
     <pluginRepository>
       <id>openhab-artifactory-release</id>
       <url>https://openhab.jfrog.io/openhab/libs-release</url>
