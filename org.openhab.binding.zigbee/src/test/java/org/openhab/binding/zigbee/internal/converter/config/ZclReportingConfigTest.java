@@ -100,4 +100,15 @@ public class ZclReportingConfigTest {
         assertEquals(95, config.getReportingTimeMax());
         assertEquals(951, config.getReportingChange());
     }
+
+    @Test
+    public void defaultReportingChange() {
+        Channel channel = Mockito.mock(Channel.class);
+        Mockito.when(channel.getConfiguration()).thenReturn(new Configuration());
+        assertEquals(20, new ZclReportingConfig(channel, BigDecimal.valueOf(20)).getReportingChange());
+
+        Mockito.when(channel.getConfiguration())
+                .thenReturn(new Configuration(Map.of(CONFIG_REPORTINGCHANGE, BigDecimal.valueOf(100))));
+        assertEquals(100, new ZclReportingConfig(channel, BigDecimal.valueOf(20)).getReportingChange());
+    }
 }
