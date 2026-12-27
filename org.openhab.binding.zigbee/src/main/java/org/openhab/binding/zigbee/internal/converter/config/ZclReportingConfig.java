@@ -58,7 +58,7 @@ public class ZclReportingConfig implements ZclClusterConfigHandler {
 
     private int reportingTimeMin = REPORTING_DEFAULT_MIN;
     private int reportingTimeMax = REPORTING_DEFAULT_MAX;
-    private int reportingChange = 1;
+    private int reportingChange;
     private int pollingPeriod = POLLING_DEFAULT;
 
     // Reporting change configuration. These will need to be set for each channel.
@@ -67,7 +67,23 @@ public class ZclReportingConfig implements ZclClusterConfigHandler {
     private BigDecimal minimumChange;
     private BigDecimal maximumChange;
 
+    /**
+     * Creates the reporting configuration of a channel, with a default reporting change of 1
+     *
+     * @param channel the {@link Channel} providing the configuration
+     */
     public ZclReportingConfig(Channel channel) {
+        this(channel, BigDecimal.ONE);
+    }
+
+    /**
+     * Creates the reporting configuration of a channel
+     *
+     * @param channel the {@link Channel} providing the configuration
+     * @param defaultReportingChange the reporting change used when the channel does not configure one
+     */
+    public ZclReportingConfig(Channel channel, BigDecimal defaultReportingChange) {
+        reportingChange = defaultReportingChange.intValue();
         Configuration configuration = channel.getConfiguration();
         if (configuration.containsKey(CONFIG_REPORTINGMIN)) {
             reportingTimeMin = ((BigDecimal) configuration.get(CONFIG_REPORTINGMIN)).intValue();

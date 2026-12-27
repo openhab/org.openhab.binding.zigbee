@@ -51,9 +51,9 @@ public class ZigBeeConverterRelativeHumidity extends ZigBeeBaseChannelConverter 
     private ZclRelativeHumidityMeasurementCluster cluster;
     private ZclAttribute attribute;
 
-    private static BigDecimal CHANGE_DEFAULT = new BigDecimal(1);
+    private static BigDecimal CHANGE_DEFAULT = new BigDecimal(100);
     private static BigDecimal CHANGE_MIN = new BigDecimal(1);
-    private static BigDecimal CHANGE_MAX = new BigDecimal(100);
+    private static BigDecimal CHANGE_MAX = new BigDecimal(1000);
 
     private ZclReportingConfig configReporting;
 
@@ -76,7 +76,7 @@ public class ZigBeeConverterRelativeHumidity extends ZigBeeBaseChannelConverter 
             return false;
         }
 
-        ZclReportingConfig reporting = new ZclReportingConfig(channel);
+        ZclReportingConfig reporting = new ZclReportingConfig(channel, CHANGE_DEFAULT);
 
         try {
             CommandResult bindResponse = bind(serverCluster).get();
@@ -116,7 +116,7 @@ public class ZigBeeConverterRelativeHumidity extends ZigBeeBaseChannelConverter 
         cluster.addAttributeListener(this);
 
         // Create a configuration handler and get the available options
-        configReporting = new ZclReportingConfig(channel);
+        configReporting = new ZclReportingConfig(channel, CHANGE_DEFAULT);
         configReporting.setAnalogue(CHANGE_DEFAULT, CHANGE_MIN, CHANGE_MAX);
         configOptions = new ArrayList<>();
         configOptions.addAll(configReporting.getConfiguration());

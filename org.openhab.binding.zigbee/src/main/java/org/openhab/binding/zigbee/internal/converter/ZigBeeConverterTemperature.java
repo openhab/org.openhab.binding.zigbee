@@ -54,7 +54,7 @@ public class ZigBeeConverterTemperature extends ZigBeeBaseChannelConverter imple
     private ZclAttribute attribute;
     private ZclAttribute attributeClient;
 
-    private static BigDecimal CHANGE_DEFAULT = new BigDecimal(15);
+    private static BigDecimal CHANGE_DEFAULT = new BigDecimal(20);
     private static BigDecimal CHANGE_MIN = new BigDecimal(1);
     private static BigDecimal CHANGE_MAX = new BigDecimal(200);
 
@@ -86,7 +86,7 @@ public class ZigBeeConverterTemperature extends ZigBeeBaseChannelConverter imple
             return false;
         }
 
-        ZclReportingConfig reporting = new ZclReportingConfig(channel);
+        ZclReportingConfig reporting = new ZclReportingConfig(channel, CHANGE_DEFAULT);
 
         try {
             CommandResult bindResponse = bind(serverCluster).get();
@@ -119,7 +119,7 @@ public class ZigBeeConverterTemperature extends ZigBeeBaseChannelConverter imple
             cluster.addAttributeListener(this);
 
             // Create a configuration handler and get the available options
-            configReporting = new ZclReportingConfig(channel);
+            configReporting = new ZclReportingConfig(channel, CHANGE_DEFAULT);
             configReporting.setAnalogue(CHANGE_DEFAULT, CHANGE_MIN, CHANGE_MAX);
             configOptions = new ArrayList<>();
             configOptions.addAll(configReporting.getConfiguration());
